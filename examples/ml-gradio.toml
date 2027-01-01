@@ -1,0 +1,37 @@
+# Example: ML / Gradio WebUI with PyTorch CUDA 12.4 and portable FFmpeg
+
+[project]
+name = "ml-studio"
+entrypoint = "python app.py --listen"
+description = "Portable Gradio + PyTorch application"
+
+[python]
+version = "3.12"
+
+[source]
+path = "."
+
+[deps]
+requirements = "requirements.txt"
+torch_cuda = "cu124"
+
+[tools]
+git = false
+ffmpeg = true
+
+[runtime]
+clear_tmp = true
+isolate_cache = true
+port = 7860
+
+[runtime.env]
+GRADIO_ANALYTICS_ENABLED = "False"
+PYTHONUTF8 = "1"
+
+[build]
+output_dir = "portable-dist"
+target = "auto"
+archive = "zip"
+cut = true
+strip_ssh = true
+clean_cache = true

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "portable-maker"
+version = "2.0.0"
+description = "Package any Python, ML, FastAPI, or bot project into a truly relocatable portable bundle powered by uv and Astral standalone Python."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Danil Boldyrev" },
+]
+keywords = [
+    "portable",
+    "python",
+    "uv",
+    "packaging",
+    "bundle",
+    "standalone",
+    "relocatable",
+    "ml",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Software Distribution",
+]
+dependencies = [
+    "pydantic>=2.7,<3",
+    "rich>=13.7",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/daswer123/portable-maker"
+Repository = "https://github.com/daswer123/portable-maker"
+Issues = "https://github.com/daswer123/portable-maker/issues"
+
+[project.scripts]
+pmaker = "portable_maker.cli:main"
+portable-maker = "portable_maker.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portable_maker"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/portable_maker",
+    "examples",
+    "tests",
+    "README.md",
+    "README.ru.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

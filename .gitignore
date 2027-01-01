@@ -1,14 +1,31 @@
-/system/git
-/system/python
-/system/tmp
-/system/user
-/system/ffmpeg
-/system/hf
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-system-folder.zip
-*.zip
-/pip
-Demo copy.MD
-/system/pytemp
-/build
-builder.py
+# Portable Maker build outputs
+portable-dist/
+*.portable.zip
+*.portable.tar.gz
+
+# Secrets & SSH keys
+.env
+.env.*
+system/ssh/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# OS
+.DS_Store
+Thumbs.db

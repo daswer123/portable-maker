@@ -1,0 +1,33 @@
+# Example: Telegram / Discord bot with git auto-update support
+
+[project]
+name = "my-telegram-bot"
+entrypoint = "python bot.py"
+description = "Portable Telegram bot"
+
+[python]
+version = "3.12"
+
+[source]
+git_url = "https://github.com/example/my-telegram-bot.git"
+branch = "main"
+
+[deps]
+requirements = "requirements.txt"
+
+[tools]
+git = true
+ffmpeg = false
+
+[runtime]
+clear_tmp = true
+isolate_cache = true
+reset_on_update = false
+
+[build]
+output_dir = "portable-dist"
+target = "auto"
+archive = "zip"
+cut = true
+strip_ssh = true
+clean_cache = true

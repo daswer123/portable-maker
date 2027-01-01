@@ -1,0 +1,32 @@
+# Example: FastAPI service packaged as a portable bundle or Docker image
+
+[project]
+name = "my-fastapi"
+entrypoint = "uvicorn main:app --host 0.0.0.0 --port 8000"
+description = "Portable FastAPI backend"
+
+[python]
+version = "3.12"
+
+[source]
+path = "."
+
+[deps]
+requirements = "requirements.txt"
+
+[tools]
+git = false
+ffmpeg = false
+
+[runtime]
+clear_tmp = true
+isolate_cache = true
+port = 8000
+
+[build]
+output_dir = "portable-dist"
+target = "auto"
+archive = "tar.gz"
+cut = false
+strip_ssh = true
+clean_cache = true
